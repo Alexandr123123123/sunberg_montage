@@ -1,0 +1,67 @@
+.section {
+  background-color: var(--color-bg-alt);
+  padding-block: var(--space-6);
+}
+
+/* Always one row; the numbers scale with the width of the page. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.statValue {
+  margin: 0;
+  font-size: clamp(1.5rem, 7.2vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.statLabel {
+  font-size: clamp(0.6875rem, 3.2vw, var(--text-sm));
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: var(--space-10);
+  }
+
+  .stats {
+    display: flex;
+    max-width: 58%;
+    gap: var(--space-6);
+  }
+
+  .statValue {
+    font-size: 3.75rem;
+  }
+
+  .statLabel {
+    line-height: var(--leading-normal);
+  }
+
+  .statItem + .statItem {
+    padding-left: var(--space-10);
+    border-left: 1px solid var(--color-border);
+  }
+}

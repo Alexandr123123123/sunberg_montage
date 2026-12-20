@@ -1,0 +1,14 @@
+/*
+ * Hero and numbers bar together fill exactly one screen: the hero takes what
+ * the numbers leave. On very low windows the content may make it taller.
+ */
+.firstScreen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.firstScreen > :first-child {
+  flex: 1;
+}

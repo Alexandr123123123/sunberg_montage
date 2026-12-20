@@ -1,0 +1,157 @@
+.section {
+  background-color: var(--color-bg-alt);
+  /* The slanted footer overlaps the bottom of this section. */
+  padding-block: var(--space-16) calc(var(--space-16) * 2);
+  /* 1px up hides the seam with the section above. */
+  margin-top: -1px;
+  overflow-x: clip;
+  scroll-margin-top: var(--header-height);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10);
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  object-position: 65% center;
+}
+
+.title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}
+
+.subtitle {
+  max-width: 36rem;
+  margin-bottom: var(--space-8);
+  line-height: var(--leading-normal);
+  color: var(--color-text-muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: var(--space-3);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  /* Room on the right for the copy icon */
+  padding: var(--space-5) var(--tap-target) var(--space-5) var(--space-5);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.icon {
+  display: inline-flex;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+}
+
+.label {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.value {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.value span {
+  display: block;
+}
+
+.value a:hover {
+  color: var(--color-primary);
+}
+
+.copy {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+}
+
+@media (min-width: 480px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: var(--space-5);
+  }
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--text-3xl);
+  }
+
+  .media {
+    aspect-ratio: 2 / 1;
+  }
+
+  .cards {
+    gap: var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    /* Distance from the container content to the left edge of the viewport. */
+    --bleed: max(var(--space-4), calc((100vw - var(--container-max)) / 2 + var(--space-4)));
+    --photo-slant: calc(var(--slant-angle) / 2.5);
+
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-16);
+  }
+
+  /* Runs off the left edge of the page; only the right side shows its slant. */
+  .media {
+    aspect-ratio: auto;
+    margin-left: calc((var(--bleed) + var(--space-20)) * -1);
+    transform: skewX(calc(var(--photo-slant) * -1));
+  }
+
+  .image {
+    transform: skewX(var(--photo-slant)) scale(1.2);
+  }
+}
+
+/* Very wide screens: the photo starts at the page content, with a straight edge. */
+@media (min-width: 1681px) {
+  .grid {
+    clip-path: inset(0 -1rem 0 0 round var(--radius-lg) 0 0 var(--radius-lg));
+  }
+
+  .media {
+    margin-left: calc(var(--space-20) * -1);
+  }
+}

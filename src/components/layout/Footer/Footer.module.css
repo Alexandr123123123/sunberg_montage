@@ -1,0 +1,150 @@
+.footer {
+  --footer-slope: clamp(1.5rem, 4vw, 4rem);
+
+  position: relative;
+  margin-top: calc(var(--footer-slope) * -1);
+  padding-top: calc(var(--footer-slope) + var(--space-10));
+  padding-bottom: var(--space-6);
+  background-color: var(--color-bg-dark);
+  color: var(--color-on-dark);
+  font-size: var(--text-sm);
+  /* Top edge rises to the right, as in the design. */
+  clip-path: polygon(0 var(--footer-slope), 100% 0, 100% 100%, 0 100%);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: var(--leading-snug);
+}
+
+.logoMark {
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.logoName {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.logoTagline {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--color-on-dark-muted);
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.links,
+.contacts,
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-6);
+}
+
+.links,
+.legal,
+.socials {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-block;
+}
+
+.link,
+.contact {
+  padding-block: var(--space-2);
+}
+
+.link,
+.contact,
+.social {
+  transition: color 0.15s ease;
+}
+
+.link:hover,
+.contact:hover,
+a.social:hover {
+  color: var(--color-bg-alt);
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.contact svg,
+.social {
+  color: var(--color-accent-on-dark);
+}
+
+.socials {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.social {
+  display: block;
+  padding: var(--space-2);
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-dark);
+  font-size: var(--text-xs);
+  text-align: center;
+  color: var(--color-on-dark-muted);
+}
+
+@media (min-width: 768px) {
+  .bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .main {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .socials {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 0;
+  }
+}

@@ -1,0 +1,450 @@
+/*
+ * Below 1024px: text and button on the photo, under them the green logo panel
+ * on the right, then the numbers bar. From 1024px: text on the left, taller
+ * green logo panel on the right.
+ */
+.hero {
+  --panel-slant: 10deg;
+  /* Thickness of the beige line around the green panel */
+  --panel-frame: clamp(1.25rem, 4vw, 2.5rem);
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--header-height) + var(--space-8));
+  overflow: clip;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(225, 217, 204, 0.95) 5rem,
+      rgba(225, 217, 204, 0.75) 17rem,
+      rgba(225, 217, 204, 0.1) 30rem
+    ),
+    url('../../../../public/images/hero-bg-room.jpg');
+  background-size: cover;
+  background-position: center bottom;
+}
+
+.hero > :not(.heroBg) {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.content {
+  max-width: 36rem;
+  /* Keeps the button clear of the beige line above the panel. */
+  padding-bottom: calc(var(--panel-frame) + var(--space-1));
+}
+
+.title {
+  font-size: clamp(1.75rem, 8.5vw, var(--text-4xl));
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+  text-wrap: balance;
+}
+
+.subtitle {
+  max-width: 28rem;
+  font-size: clamp(var(--text-base), 2.6vw, var(--text-lg));
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+}
+
+.cta {
+  min-height: var(--space-12);
+  margin-top: var(--space-6);
+  font-size: var(--text-base);
+}
+
+.heroBg {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.heroLogo {
+  position: relative;
+  flex: none;
+  width: 54%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Wider on the left: the slant takes away space there. */
+  padding: var(--space-5) var(--space-3) var(--space-5) var(--space-8);
+  text-align: center;
+  color: var(--color-bg-alt);
+}
+
+/* Green panel with its beige outline; runs off the right edge of the page. */
+.heroLogo::before {
+  content: '';
+  position: absolute;
+  inset: 0 -50vw 0 0;
+  z-index: -1;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 var(--panel-frame) var(--color-bg-alt);
+  transform: skewX(calc(var(--panel-slant) * -1));
+  transform-origin: bottom left;
+}
+
+/* Rounded inner corner where the beige outline meets the numbers bar */
+.heroLogo::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc((var(--panel-frame) + var(--space-6)) * -1);
+  z-index: -1;
+  /* Reaches under the outline, whose own corner is rounded too. */
+  width: calc(var(--space-6) + var(--space-4));
+  height: var(--space-6);
+  background: radial-gradient(circle at top left, transparent var(--space-6), var(--color-bg-alt) var(--space-6));
+  transform: skewX(calc(var(--panel-slant) * -1));
+  transform-origin: bottom left;
+}
+
+.heroLogoMark {
+  width: clamp(3.25rem, 11vw, 5.5rem);
+  height: auto;
+  margin-bottom: var(--space-2);
+}
+
+.heroLogoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.heroLogoName {
+  font-size: clamp(1rem, 4.8vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+}
+
+/* Does not fit next to the button on the narrowest phones. */
+.heroLogoTagline {
+  display: none;
+  font-size: clamp(0.5rem, 1.5vw, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-1);
+}
+
+.statValue {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.statLabel {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.media {
+  position: relative;
+}
+
+.imageFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-border);
+}
+
+.image {
+  object-fit: cover;
+  object-position: 75% center;
+}
+
+@media (min-width: 360px) {
+  .heroLogoTagline {
+    display: block;
+  }
+}
+
+@media (min-width: 480px) {
+  .heroLogo {
+    width: 50%;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    --panel-slant: var(--slant-angle);
+  }
+
+  /* Enough width for the panel to stand beside the text on low windows. */
+  .heroBg {
+    position: absolute;
+    inset: auto 0 0;
+  }
+
+  .content {
+    max-width: 48vw;
+    padding-bottom: var(--space-8);
+  }
+
+  .heroLogo {
+    width: 46%;
+    padding: var(--space-6) var(--space-4) var(--space-6) var(--space-20);
+  }
+
+  .statItem + .statItem {
+    padding-left: var(--space-6);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .statValue {
+    font-size: var(--text-3xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    /* Geometry of the green panel and the beige frame that wraps around it. */
+    --panel-frame: var(--space-16);
+    /* Height of the panel above the numbers bar; follows the page width. */
+    --panel-height: 38vw;
+    --panel-radius: 2rem;
+    /* How far the green panel reaches down into the numbers bar. */
+    --panel-overhang: 7.5rem;
+
+    justify-content: center;
+    padding-top: calc(var(--header-height) + var(--space-8));
+    padding-bottom: var(--space-8);
+    overflow: visible;
+    overflow-x: clip;
+    background-image:
+      linear-gradient(to bottom right, rgba(225, 217, 204, 1) 25%, rgba(225, 217, 204, 0) 95%),
+      url('../../../../public/images/hero-bg-room.jpg');
+    background-size: 135% auto;
+    background-position: left center;
+  }
+
+  .hero > :not(.heroBg) {
+    flex: none;
+  }
+
+  /* Beige frame: continues the numbers bar upwards around the green panel. */
+  .heroBg {
+    display: block;
+    inset: auto -12% 0 auto;
+    width: 48%;
+    height: min(var(--panel-height), 100% - var(--header-height));
+    padding: 0;
+    background-color: var(--color-bg-alt);
+    border-top-left-radius: var(--panel-radius);
+    transform: skewX(calc(var(--panel-slant) * -1));
+    transform-origin: bottom left;
+    pointer-events: none;
+  }
+
+  /* Green panel */
+  .heroBg::before {
+    content: '';
+    position: absolute;
+    inset: var(--panel-frame) 0 calc(var(--panel-overhang) * -1) var(--panel-frame);
+    background-color: var(--color-primary);
+    border-top-left-radius: calc(var(--panel-radius) * 0.75);
+    border-bottom-left-radius: calc(var(--panel-radius) * 0.75);
+  }
+
+  /* Rounded inner corner between the frame and the numbers bar */
+  .heroBg::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--panel-radius) * -1);
+    width: var(--panel-radius);
+    height: var(--panel-radius);
+    background: radial-gradient(circle at top left, transparent var(--panel-radius), var(--color-bg-alt) var(--panel-radius));
+  }
+
+  .heroLogo {
+    position: absolute;
+    bottom: -1.5rem;
+    left: var(--panel-frame);
+    right: 30%;
+    z-index: 1;
+    width: auto;
+    padding: 0;
+    transform: skewX(var(--panel-slant));
+  }
+
+  .heroLogo::before,
+  .heroLogo::after {
+    display: none;
+  }
+
+  .heroLogoMark {
+    width: 8rem;
+    margin-bottom: var(--space-5);
+  }
+
+  .heroLogoName {
+    font-size: 1.875rem;
+  }
+
+  .heroLogoTagline {
+    margin-top: var(--space-1);
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    opacity: 0.95;
+  }
+
+  /* The header shows the same button. */
+  .content .cta {
+    display: none;
+  }
+
+  .content {
+    max-width: 36rem;
+    padding: 0;
+  }
+
+  .title {
+    font-size: var(--text-5xl);
+    margin-bottom: var(--space-5);
+  }
+
+  .subtitle {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .stats {
+    margin-top: auto;
+    gap: var(--space-8);
+  }
+
+  .statItem + .statItem {
+    padding-left: var(--space-8);
+  }
+
+  .statValue {
+    font-size: var(--text-4xl);
+  }
+
+  .media {
+    clip-path: inset(0 0 0 -100% round 0 var(--radius-lg) var(--radius-lg) 0);
+  }
+
+  .imageFrame {
+    aspect-ratio: 4 / 4.2;
+    width: 118%;
+    max-height: calc(100vh - var(--header-height) - var(--space-16));
+    margin-left: 0;
+    transform: skewX(calc(var(--slant-angle) * -1));
+    transform-origin: bottom left;
+    border-radius: var(--radius-lg);
+  }
+
+  .image {
+    transform: skewX(var(--slant-angle)) scale(1.22);
+  }
+}
+
+@media (min-width: 1280px) {
+  .heroLogo {
+    right: 20%;
+  }
+
+  .heroLogoName {
+    font-size: 2.25rem;
+  }
+
+  .heroLogoTagline {
+    font-size: 0.875rem;
+  }
+}
+
+/* Tall windows: the photo scaled by width would not reach the bottom. */
+@media (min-width: 1024px) and (max-aspect-ratio: 5 / 4) {
+  .hero {
+    background-size: cover;
+  }
+}
+
+/* Very wide screens: the photo and the green panel stop at --page-max. */
+@media (min-width: 1681px) {
+  .hero {
+    --panel-height: calc(var(--page-max) * 0.38);
+    --panel-corner: calc(var(--panel-radius) * 0.75);
+
+    background: var(--color-bg-alt);
+  }
+
+  /* The photo, fading into the beige on both sides */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--page-gutter);
+    background-image:
+      linear-gradient(to bottom right, rgba(225, 217, 204, 1) 25%, rgba(225, 217, 204, 0) 95%),
+      url('../../../../public/images/hero-bg-room.jpg');
+    background-size: cover;
+    background-position: left center;
+    mask-image: linear-gradient(to right, transparent, #000 16rem calc(100% - 16rem), transparent);
+  }
+
+  .heroBg {
+    right: calc(var(--page-gutter) - var(--page-width) * 0.12);
+    width: calc(var(--page-width) * 0.48);
+  }
+
+  /*
+   * Straight vertical right edge at --page-max. The panel is skewed, so the
+   * cut runs at the opposite angle; 1000px is any length above its height.
+   */
+  .heroBg::before {
+    --cut: calc(100% - var(--page-width) * 0.12);
+
+    clip-path: polygon(
+      -50% calc(100% - 1000px),
+      calc(var(--cut) - (1000px - var(--panel-overhang)) * tan(var(--panel-slant))) calc(100% - 1000px),
+      calc(var(--cut) + var(--panel-overhang) * tan(var(--panel-slant))) 100%,
+      -50% 100%
+    );
+  }
+
+  /* Rounds the two right corners of the panel. */
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: calc(var(--page-gutter) - 1px);
+    bottom: calc(var(--panel-overhang) * -1 - 1px);
+    width: calc(var(--panel-corner) + 1px);
+    height: calc(min(var(--panel-height), 100% - var(--header-height)) - var(--panel-frame) + var(--panel-overhang) + 2px);
+    background:
+      radial-gradient(circle at bottom left, transparent var(--panel-corner), var(--color-bg-alt) var(--panel-corner)) top / 100% calc(var(--panel-corner) + 1px) no-repeat,
+      radial-gradient(circle at top left, transparent var(--panel-corner), var(--color-bg-alt) var(--panel-corner)) bottom / 100% calc(var(--panel-corner) + 1px) no-repeat;
+    pointer-events: none;
+  }
+}

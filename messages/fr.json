@@ -1,0 +1,142 @@
+{
+  "nav": {
+    "services": "Services",
+    "projects": "Projets",
+    "about": "À propos",
+    "certificates": "Certificats",
+    "contact": "Contact"
+  },
+  "header": {
+    "cta": "Demander un devis",
+    "openMenu": "Menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "home": {
+    "title": "Sanberg — Solutions Électriques",
+    "description": "Solutions électriques professionnelles pour votre habitation ou projet.",
+    "heroTitle": "Demandez un devis aujourd'hui",
+    "heroSubtitle": "Solutions électriques professionnelles pour votre habitation ou projet.",
+    "stats": {
+      "installationsValue": "1200+",
+      "installationsLabel": "installations",
+      "experienceValue": "25+",
+      "experienceLabel": "ans d'expérience",
+      "satisfactionValue": "98%",
+      "satisfactionLabel": "satisfaction client"
+    },
+    "heroImageAlt": "Électricien travaillant sur un tableau électrique"
+  },
+  "servicesSection": {
+    "eyebrow": "SERVICES",
+    "title": "Tout ce qui touche à l'électricité",
+    "items": {
+      "inspection": "Contrôle électrique",
+      "panel": "Rénovation de tableau",
+      "lighting": "Éclairage",
+      "evCharging": "Bornes de recharge",
+      "cabling": "Câblage",
+      "domotics": "Domotique"
+    }
+  },
+  "aboutBanner": {
+    "title": "Votre électricité entre de bonnes mains",
+    "text": "D'un nouveau tableau à une borne de recharge : plus de 25 ans d'expérience, un travail sûr et soigné, des accords clairs.",
+    "imageAlt": "Électricien au travail dans un tableau électrique"
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": {
+      "panelCost": {
+        "question": "Combien coûte un nouveau tableau électrique ?",
+        "answer": "Le prix dépend du nombre de circuits, de l'état de votre installation actuelle et des protections nécessaires. Demandez un devis sans engagement pour obtenir un prix adapté à votre habitation."
+      },
+      "arei": {
+        "question": "Mon installation est-elle conforme au RGIE ?",
+        "answer": "Cela dépend de l'âge et de l'état de votre installation. Le RGIE est le règlement belge relatif aux installations électriques. Nous examinons votre installation et vous expliquons les adaptations éventuellement nécessaires."
+      },
+      "saleInspection": {
+        "question": "Ai-je besoin d'un contrôle en cas de vente ?",
+        "answer": "Lors de la vente d'une habitation, vous devez pouvoir présenter un rapport de contrôle valable de l'installation électrique. Votre rapport est périmé ou vous n'en avez pas ? Contactez-nous à temps."
+      },
+      "outage": {
+        "question": "En combien de temps intervenez-vous en cas de panne ?",
+        "answer": "Cela dépend de votre localisation et de notre planning. En cas de panne, appelez-nous directement : nous vous dirons tout de suite quand nous pouvons passer."
+      },
+      "certificate": {
+        "question": "Vais-je recevoir une attestation de contrôle ?",
+        "answer": "Après le contrôle, vous recevez un rapport d'un organisme de contrôle agréé. Il indique si votre installation est conforme et quels points doivent éventuellement encore être adaptés."
+      }
+    }
+  },
+  "certificatesSection": {
+    "title": "Certificats",
+    "items": {
+      "arei": "Conforme au RGIE / AREI",
+      "inspectionBody": "Organisme de contrôle agréé",
+      "warranty": "5 ans de garantie"
+    }
+  },
+  "contactSection": {
+    "imageAlt": "Électricien travaillant sur un tableau électrique",
+    "title": "Contactez-nous",
+    "subtitle": "Appelez-nous ou écrivez-nous pour un devis sans engagement. Nous répondons dans les 24 heures.",
+    "labels": {
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "address": "Adresse",
+      "hours": "Heures d'ouverture"
+    },
+    "hoursDays": "Lu – ve",
+    "hoursTime": "8h00 – 17h00"
+  },
+  "copyButton": {
+    "idle": "Copier",
+    "copied": "Copié",
+    "failed": "Échec"
+  },
+  "quote": {
+    "title": "Demandez un devis sans engagement",
+    "subtitle": "Nous répondons dans les 24 heures.",
+    "imageAlt": "Électricien travaillant sur un tableau électrique",
+    "addressLabel": "Adresse",
+    "hoursLabel": "Heures d'ouverture",
+    "hours": "Lu – ve : 8h00 – 17h00",
+    "fields": {
+      "name": "Nom",
+      "phone": "Numéro de téléphone",
+      "email": "Adresse e-mail",
+      "projectType": "Type de projet",
+      "message": "Votre message"
+    },
+    "projectTypes": {
+      "inspection": "Contrôle électrique",
+      "panel": "Rénovation de tableau",
+      "lighting": "Éclairage",
+      "evCharging": "Bornes de recharge",
+      "cabling": "Câblage",
+      "domotics": "Domotique",
+      "other": "Autre"
+    },
+    "errors": {
+      "name": "Indiquez votre nom.",
+      "phone": "Indiquez un numéro de téléphone valable.",
+      "email": "Indiquez une adresse e-mail valable.",
+      "projectType": "Choisissez un type de projet.",
+      "message": "Décrivez votre projet en 10 caractères minimum."
+    },
+    "submit": "Envoyer",
+    "submitting": "Envoi en cours…",
+    "success": "Merci ! Votre demande a été envoyée.",
+    "error": "L'envoi a échoué. Réessayez plus tard ou appelez-nous :"
+  },
+  "footer": {
+    "navLabel": "Navigation du pied de page",
+    "copyright": "© {year} Sanberg. Tous droits réservés.",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions générales"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "La page demandée n'existe pas."
+  }
+}

@@ -1,0 +1,63 @@
+.section {
+  background-color: var(--color-bg-alt);
+  /* The contact section below has the same background and its own top padding. */
+  padding-top: var(--space-16);
+  scroll-margin-top: var(--header-height);
+}
+
+.title {
+  margin-bottom: var(--space-8);
+  font-size: var(--text-base);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.cardTitle {
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .card {
+    flex-direction: column;
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+  }
+
+  .cardTitle {
+    font-size: var(--text-lg);
+  }
+}

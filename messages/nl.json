@@ -1,0 +1,142 @@
+{
+  "nav": {
+    "services": "Diensten",
+    "projects": "Projecten",
+    "about": "Over ons",
+    "certificates": "Certificaten",
+    "contact": "Contact"
+  },
+  "header": {
+    "cta": "Offerte aanvragen",
+    "openMenu": "Menu",
+    "closeMenu": "Menu sluiten"
+  },
+  "home": {
+    "title": "Sanberg — Electrical Solutions",
+    "description": "Professionele elektrische oplossingen voor uw woning of project.",
+    "heroTitle": "Vraag vandaag een offerte aan",
+    "heroSubtitle": "Professionele elektrische oplossingen voor uw woning of project.",
+    "stats": {
+      "installationsValue": "1200+",
+      "installationsLabel": "installaties",
+      "experienceValue": "25+",
+      "experienceLabel": "jaar ervaring",
+      "satisfactionValue": "98%",
+      "satisfactionLabel": "klant\u00adtevredenheid"
+    },
+    "heroImageAlt": "Elektricien werkt aan een verdeelkast"
+  },
+  "servicesSection": {
+    "eyebrow": "DIENSTEN",
+    "title": "Alles wat met stroom te maken heeft",
+    "items": {
+      "inspection": "Elektrische keuring",
+      "panel": "Zekeringkast vernieuwen",
+      "lighting": "Verlichting",
+      "evCharging": "Laadpalen",
+      "cabling": "Bekabeling",
+      "domotics": "Domotica"
+    }
+  },
+  "aboutBanner": {
+    "title": "Uw elektriciteit in veilige handen",
+    "text": "Van een nieuwe zekeringkast tot een laadpaal: met meer dan 25 jaar ervaring werken wij veilig, netjes en met duidelijke afspraken.",
+    "imageAlt": "Elektricien aan het werk in een verdeelkast"
+  },
+  "faq": {
+    "title": "FAQ",
+    "items": {
+      "panelCost": {
+        "question": "Wat kost een nieuwe zekeringkast?",
+        "answer": "De prijs hangt af van het aantal stroomkringen, de staat van uw huidige installatie en de beveiliging die nodig is. Vraag een vrijblijvende offerte aan, dan krijgt u een prijs op maat van uw woning."
+      },
+      "arei": {
+        "question": "Voldoet mijn installatie aan het AREI?",
+        "answer": "Dat hangt af van de leeftijd en de staat van uw installatie. Het AREI is het Belgische reglement voor elektrische installaties. Wij kijken uw installatie na en leggen uit welke aanpassingen eventueel nodig zijn."
+      },
+      "saleInspection": {
+        "question": "Heb ik een keuring nodig bij verkoop?",
+        "answer": "Bij de verkoop van een woning moet u een geldig keuringsverslag van de elektrische installatie kunnen voorleggen. Is uw verslag verlopen of hebt u er geen? Neem dan tijdig contact met ons op."
+      },
+      "outage": {
+        "question": "Hoe snel kunnen jullie bij een storing zijn?",
+        "answer": "Dat hangt af van uw locatie en onze planning. Bel ons bij een storing rechtstreeks, dan laten we u meteen weten wanneer we kunnen langskomen."
+      },
+      "certificate": {
+        "question": "Krijg ik een keuringsattest?",
+        "answer": "Na de keuring ontvangt u een verslag van een erkend keuringsorganisme. Daarin staat of uw installatie conform is en welke punten eventueel nog aangepast moeten worden."
+      }
+    }
+  },
+  "certificatesSection": {
+    "title": "Certificaten",
+    "items": {
+      "arei": "AREI / RGIE gekeurd",
+      "inspectionBody": "Erkend keuringsorganisme",
+      "warranty": "5 jaar garantie"
+    }
+  },
+  "contactSection": {
+    "imageAlt": "Elektricien werkt aan een verdeelkast",
+    "title": "Neem contact met ons op",
+    "subtitle": "Bel of mail ons voor een vrijblijvende offerte. Wij reageren binnen 24 uur.",
+    "labels": {
+      "phone": "Telefoon",
+      "email": "E-mail",
+      "address": "Adres",
+      "hours": "Openingsuren"
+    },
+    "hoursDays": "Ma – vr",
+    "hoursTime": "8.00 – 17.00 uur"
+  },
+  "copyButton": {
+    "idle": "Kopiëren",
+    "copied": "Gekopieerd",
+    "failed": "Niet gelukt"
+  },
+  "quote": {
+    "title": "Vraag een vrijblijvende offerte aan",
+    "subtitle": "Wij reageren binnen 24 uur.",
+    "imageAlt": "Elektricien werkt aan een verdeelkast",
+    "addressLabel": "Adres",
+    "hoursLabel": "Openingsuren",
+    "hours": "Ma – vr: 8.00 – 17.00 uur",
+    "fields": {
+      "name": "Naam",
+      "phone": "Telefoonnummer",
+      "email": "E-mailadres",
+      "projectType": "Type project",
+      "message": "Uw bericht"
+    },
+    "projectTypes": {
+      "inspection": "Elektrische keuring",
+      "panel": "Zekeringkast vernieuwen",
+      "lighting": "Verlichting",
+      "evCharging": "Laadpalen",
+      "cabling": "Bekabeling",
+      "domotics": "Domotica",
+      "other": "Andere"
+    },
+    "errors": {
+      "name": "Vul uw naam in.",
+      "phone": "Vul een geldig telefoonnummer in.",
+      "email": "Vul een geldig e-mailadres in.",
+      "projectType": "Kies een type project.",
+      "message": "Beschrijf uw project in minstens 10 tekens."
+    },
+    "submit": "Verzenden",
+    "submitting": "Bezig met verzenden…",
+    "success": "Bedankt! Uw aanvraag is verzonden.",
+    "error": "Verzenden is niet gelukt. Probeer het later opnieuw of bel ons:"
+  },
+  "footer": {
+    "navLabel": "Footernavigatie",
+    "copyright": "© {year} Sanberg. Alle rechten voorbehouden.",
+    "privacy": "Privacybeleid",
+    "terms": "Algemene voorwaarden"
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "description": "De opgevraagde pagina bestaat niet."
+  }
+}
